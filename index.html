@@ -3,339 +3,486 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Portafolio de contenido de Jairo Obando: guiones, landings, artículos y automatización con IA.">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Portafolio Jairo Obando</title>
+<meta name="claude:search" content="Portafolio de un líder de content marketing, copywriter y estratega SEO. Reúne resultados, casos de landing page, artículos SEO, UX writing con IA, automatización de correos y guiones para reels, además de trayectoria, formación y contacto. Diseño en blanco y negro con tipografía Montserrat.">
+<meta name="description" content="Jairo Obando: Líder de Content Marketing, copywriter y estratega SEO y editorial. Casos, resultados y trayectoria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
 <style>
-/* Layout: an editor's index — a typographic table of contents up top, then each format gets its own ruled section with a shape that matches the medium (vertical frames for reels, a spec sheet for the landing, a reading list for articles, a flow strip for the automation). */
+/* Layout: sticky nav, hero with value proposition and proof, cases ordered by impact, then trajectory, education and contact. Black text only; greys for surfaces. */
 :root{
-  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#000000; --muted:#000000; --line:#D9D9D9;
-  --accent:#000000; --accent-soft:#F2F2F2; --hi:#000000; color-scheme:light;
-  --display:"Montserrat", "Segoe UI", system-ui, sans-serif;
-  --body:"Montserrat", "Segoe UI", system-ui, sans-serif;
-  --mono:"Montserrat", "Segoe UI", system-ui, sans-serif;
+  --bg:#FFFFFF; --ink:#000000; --soft:#F2F2F2; --soft2:#E6E6E6; --line:#D9D9D9;
+  --font:"Montserrat","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
 }
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 64px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
-.label{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+p{margin:0}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+.in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:4px;z-index:30}
+.skip:focus{left:12px}
+.tag{display:inline-block;font-size:13px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--soft)}
+.btn.solid{background:var(--ink);color:#FFFFFF}
+.btn.solid:hover{background:#333333}
+.btn.sm{min-height:38px;padding:7px 14px;font-size:14px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none}
+.links a:hover{background:var(--soft)}
+.nav .btn{flex:none}
+@media (max-width:760px){.nav .in{flex-wrap:wrap;gap:0 12px;padding-block:8px}.links{order:3;width:100%;margin-left:-12px}.nav .btn{margin-left:auto}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:32px}
-@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font:700 clamp(44px,8.5vw,96px)/.98 var(--display);letter-spacing:-.03em;margin:12px 0 0;text-wrap:balance}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.hero p{margin:20px 0 0;max-width:52ch;font-size:18px;color:var(--muted)}
-.hero p.lead{font-size:20px;font-weight:500;color:var(--ink)}
-.hero p + p{margin-top:12px}
-.results{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;max-width:640px;display:flex;flex-direction:column;gap:14px}
-.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
-@media (max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
-.hero p.foot{margin:0;font-size:12px;max-width:none}
-.facts div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.facts dt{font:700 28px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;order:1}
-.facts dd{margin:4px 0 0;font-size:14px;line-height:1.4;order:2}
-.hero p strong{color:var(--ink);font-weight:600}
-.skills{display:flex;flex-direction:column;gap:12px;min-width:0}
-.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.skills li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
-.skills li:last-child{border-bottom:1px solid var(--line)}
-.skills b{font:600 18px/1.25 var(--display)}
-.skills span{font-size:14px;line-height:1.45}
+.hero{padding-block:clamp(40px,7vw,88px) clamp(32px,5vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+@media (max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.role{font-size:15px;font-weight:600}
+.hero h1{font-size:clamp(44px,7.5vw,88px);font-weight:800;letter-spacing:-.035em;line-height:.95;margin-top:14px}
+.lead{font-size:clamp(18px,2vw,21px);font-weight:500;line-height:1.5;margin-top:24px;max-width:58ch}
+.sub{margin-top:14px;max-width:62ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.skills{border:1.5px solid var(--ink);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.skills h2{font-size:15px;font-weight:700;margin-bottom:6px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.skills li:first-child{border-top:0;padding-top:6px}
+.skills b{font-size:16px}
+.skills li span{font-size:14px;line-height:1.5}
 
-/* section head */
-section{display:flex;flex-direction:column;gap:24px;scroll-margin-top:24px}
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 40px;align-items:end}
-@media (max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}}
-.sh h2{font:700 clamp(30px,4.6vw,48px)/1.05 var(--display);margin:6px 0 0;letter-spacing:-.015em}
-.sh p{margin:0;color:var(--muted);max-width:56ch}
+/* results */
+.results{background:var(--soft);padding-block:clamp(32px,5vw,56px)}
+.results h2{font-size:15px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.stat b{font-size:clamp(38px,4.5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat span{font-size:14px;line-height:1.5}
+.stat small{font-size:13px;font-weight:600;margin-top:auto}
+.foot{font-size:13px;margin-top:14px}
+
+/* sections */
+.sec{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:32px}
+@media (max-width:860px){.sec-h{grid-template-columns:minmax(0,1fr)}}
+.sec-h h2{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.025em;margin-top:8px}
+.kicker{font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.35}
+.group-title{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em}
+.group-intro{max-width:62ch;margin-top:12px;font-size:17px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.text{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.text h3,.panel h3{font-size:17px;font-weight:700;margin-top:6px}
+.text ul,.panel ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.panel{background:var(--soft);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:480px){.panel{padding:20px}}
+.metric{display:flex;flex-direction:column;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.metric .tag{margin-bottom:2px}
+.metric b{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.metric span{font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.list,.panel .list{list-style:none;margin:0;padding:0;display:block}
+.list li{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{font-size:17px}
+.list span{font-size:15px}
+.note{font-size:14px;font-style:italic}
+
+/* video */
+.video{display:block;position:relative;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;text-decoration:none}
+.video img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vplay{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px 6px 6px;font-size:14px;font-weight:600}
+.video:hover .vplay{background:var(--soft)}
+.play{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.play::after{content:"";border-left:9px solid #FFFFFF;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.team b{font-size:15px}
+.team span{font-size:13px;line-height:1.5}
+.team.me{border:2px solid var(--ink)}
+
+/* flow steps */
+.steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.steps span{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1px solid var(--ink)}
+.s0{background:#FFFFFF}.s1{background:#E6E6E6}.s2{background:#C8C8C8}.s3{background:#A8A8A8}
+.stages{display:grid;grid-template-columns:1fr 5fr 1fr 2fr 1fr;gap:4px;font-size:12px;font-weight:600}
+@media (max-width:520px){.stages{display:none}}
 
 /* reels */
-.sh p.kicker{font:600 clamp(20px,2.4vw,26px)/1.25 var(--display);max-width:none}
-.reels{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
-@media (max-width:860px){.reels{grid-template-columns:minmax(0,1fr)}}
-.reel-row{display:grid;grid-template-columns:repeat(3,130px);gap:12px}
-@media (max-width:480px){.reel-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-.reel{aspect-ratio:9/16;max-width:100%;background:var(--accent-soft);color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:transform .2s}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:440px}
+.reel{aspect-ratio:9/16;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:transform .2s}
 .reel:hover{transform:translateY(-4px)}
-.reel .n{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.reel .q{font:italic 500 13px/1.25 var(--display)}
-.reel .go{display:flex;align-items:center;gap:6px;font:600 12px/1.2 var(--body)}
-.play{width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--ink);display:grid;place-items:center;flex:none}
-.play::after{content:"";border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
-.reel-note{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:62ch}
-.reel-note p{margin:0}
-.reel-note h3{font:600 18px/1.3 var(--display);margin:8px 0 0}
-.reel-note ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.reel .n{font-size:12px;font-weight:700}
+.reel .q{font-size:13px;font-style:italic;font-weight:500;line-height:1.3}
+.reel .go{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.reel .play{width:26px;height:26px}
 
-/* landing */
-.landing{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-@media (max-width:820px){.landing{grid-template-columns:minmax(0,1fr)}}
-.l-main{padding:32px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.l-main h3{font:700 clamp(28px,3.6vw,40px)/1.05 var(--display);margin:0;letter-spacing:-.01em}
-.l-main .tag{font-size:18px;color:var(--muted);margin:0;max-width:48ch}
-.cta{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:12px 18px;border-radius:4px;font-weight:600;text-decoration:none}
-.cta:hover{background:var(--accent-soft)}
-.l-main p{margin:0;max-width:60ch}
-.explore{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px}
-.explore span{font-size:14px;font-weight:600}
-.result{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.result .big{font:700 clamp(40px,5vw,56px)/1 var(--display);letter-spacing:-.03em}
-.result span:last-child{font-size:15px}
-.did{padding:32px;background:var(--accent-soft);display:flex;flex-direction:column;gap:12px;min-width:0}
-@media (max-width:820px){.did{padding:24px}}
-.did ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.did li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
-.did li:first-child{border-top:0;padding-top:4px}
-.did b{font-weight:600;font-size:17px}
-.did span{font-size:15px;line-height:1.45}
+/* trajectory */
+.jobs{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:10px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.job{grid-template-columns:minmax(0,1fr)}}
+.job time{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.job h3{font-size:20px;font-weight:700}
+.job .co{font-size:15px;font-weight:600;margin-top:4px}
+.job ul{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.win{background:var(--soft);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.win b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.win span{font-size:14px;line-height:1.5}
 
-/* articles */
-.seo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:start}
-@media (max-width:860px){.seo{grid-template-columns:minmax(0,1fr)}}
-.seo-text{display:flex;flex-direction:column;gap:12px;max-width:62ch}
-.seo-text p{margin:0}
-.seo-list{display:flex;flex-direction:column;gap:12px;min-width:0}
-.seo-list ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.seo-list li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
-.seo-list b{font-weight:600;font-size:18px;line-height:1.3}
-.seo-list li span{font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.links .cta{padding:9px 14px;font-size:14px}
+/* education */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+@media (max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+.edu h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 
-/* automation */
-.auto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:32px}
-@media (max-width:820px){.auto{grid-template-columns:minmax(0,1fr);padding:24px}}
-.auto h3{font:400 clamp(30px,4vw,44px)/1.02 var(--display);margin:8px 0 0}
-.auto .label{color:inherit}
-.auto p{margin:0}
-.flow{display:flex;flex-direction:column;gap:14px;min-width:0}
-.auto-main{display:flex;flex-direction:column;gap:14px;min-width:0}
-.auto-main p{margin:0;max-width:58ch}
-.auto .result .big{font-size:clamp(30px,4vw,44px)}
-.auto p.aside{font-size:14px;font-style:italic}
-.how{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.how li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.45}
-.auto .explore{padding-top:4px}
-
-.steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-.steps span{aspect-ratio:1;max-width:100%;border-radius:3px;display:grid;place-items:center;font:500 12px var(--mono);border:1px solid var(--ink);color:var(--ink)}
-.steps .s0{background:#FFFFFF}
-.steps .s1{background:#F2F2F2}
-.steps .s2{background:#D9D9D9}
-.steps .s3{background:#BFBFBF}
-.steps .s4{background:#FFFFFF}
-.stages{display:grid;grid-template-columns:1fr 5fr 1fr 2fr 1fr;gap:4px;font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em}
-@media (max-width:520px){.stages{display:none}}
-.feat{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
-@media (max-width:520px){.feat{grid-template-columns:1fr}}
-.feat b{display:block;font-weight:600}
-.feat span{font-size:15px}
-
-/* footer */
-footer{border-top:1px solid var(--ink);padding-top:28px;display:flex;flex-direction:column;gap:16px}
-.contact{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@media (max-width:760px){.contact{grid-template-columns:minmax(0,1fr);gap:18px}}
-.contact li{display:flex;flex-direction:column;gap:6px;min-width:0}
-.contact .k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em}
-.contact a{font:500 15px var(--body);text-decoration:none;overflow-wrap:anywhere}
-.contact a:hover{text-decoration:underline;text-underline-offset:4px}
-footer h2{font:400 clamp(28px,4vw,40px)/1.05 var(--display);margin:6px 0 0}
-.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.mail code{font:500 15px var(--body);user-select:all;overflow-wrap:anywhere}
-.mail button{font:600 12px var(--body);background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:5px 10px;cursor:pointer}
-.mail button:hover{background:var(--accent-soft)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* contact */
+.contact{background:var(--soft);padding-block:clamp(48px,7vw,88px)}
+.contact h2{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.025em}
+.contact .grid2{align-items:center}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:16px 18px}
+.card .k{font-size:13px;font-weight:600}
+.card .v{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.card a.v{text-decoration:none}
+.card a.v:hover{text-decoration:underline;text-underline-offset:4px}
+footer{padding-block:24px;font-size:13px}
 </style>
 </head>
 <body>
+<a class="skip" href="#casos">Saltar a los casos</a>
 
-<div class="wrap">
-  <header class="hero">
-    <div>
-      <div class="label">Copywriter | SEO Content Strategist | Content Marketing</div>
-      <h1>Jairo <em>Obando</em></h1>
-      <p class="lead">Soy Comunicador Social y Periodista, con casi 10 años de experiencia en contenido digital, copywriting y marketing de contenidos. Combino estrategia, creatividad y análisis para transformar objetivos de negocio en mensajes relevantes para las personas.</p>
-      <p>Actualmente lidero el equipo de <strong>Content Marketing de LinkTIC</strong>, donde coordino redactores y estrategas para desarrollar contenidos dirigidos a audiencias B2B y B2C. Mi experiencia también incluye SEO, UX writing, campañas multicanal y automatización de procesos editoriales con inteligencia artificial.</p>
-      <div class="results">
-        <div class="label">Resultados destacados*</div>
-        <dl class="facts">
-          <div><dt>+40%</dt><dd>Incremento del engagement mediante planificación editorial basada en datos y rendimiento.</dd></div>
-          <div><dt>+65%</dt><dd>Crecimiento del tráfico orgánico a través de la creación y optimización de artículos SEO y landing pages.</dd></div>
-          <div><dt>−35%</dt><dd>Reducción de las consultas a soporte mediante manuales UX y contenido centrado en la experiencia del usuario.</dd></div>
-          <div><dt>+20%</dt><dd>Incremento de leads calificados mediante contenidos orientados al funnel de conversión.</dd></div>
-        </dl>
-        <p class="foot">* En las diferentes empresas en las que he trabajado.</p>
+<header class="nav">
+  <div class="in">
+    <a class="brand" href="#inicio">Jairo Obando</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#resultados">Resultados</a>
+      <a href="#casos">Casos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#formacion">Formación</a>
+    </nav>
+    <a class="btn solid sm" href="#contacto">Contactar</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="in">
+      <div>
+        <p class="role">Líder de Content Marketing · Copywriter · Estrategia SEO y editorial</p>
+        <h1>Jairo Obando</h1>
+        <p class="lead">Soy Comunicador Social y Periodista, con casi 10 años de experiencia en contenido digital, copywriting y marketing de contenidos. Combino estrategia, creatividad y análisis para transformar objetivos de negocio en mensajes relevantes para las personas.</p>
+        <p class="sub">Actualmente lidero el equipo de <strong>Content Marketing de LinkTIC</strong>, donde coordino entre 5 y 9 redactores, diseñadores y estrategas para desarrollar contenidos dirigidos a audiencias B2B y B2C. Mi experiencia también incluye SEO, UX writing, campañas multicanal y automatización de procesos editoriales con inteligencia artificial.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#casos">Ver casos ↓</a>
+          <a class="btn" href="https://wa.me/573138307363" target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/obandojairo" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
       </div>
-    </div>
-    <aside class="skills" aria-labelledby="h-skills">
-      <div class="label" id="h-skills">Especialidades</div>
-      <ul>
-        <li><b>Estrategia de contenido</b><span>Diseño estrategias editoriales que conectan los objetivos del negocio con las necesidades de las audiencias B2B y B2C.</span></li>
-        <li><b>Copywriting y SEO</b><span>Desarrollo artículos, landing pages y mensajes persuasivos que combinan intención de búsqueda, claridad y objetivos de conversión.</span></li>
-        <li><b>Liderazgo de equipos creativos</b><span>Coordino redactores y estrategas, alineando procesos, prioridades y narrativas para mantener la calidad y coherencia de los contenidos.</span></li>
-        <li><b>Inteligencia artificial aplicada al contenido</b><span>Diseño herramientas y flujos de trabajo que agilizan la producción editorial sin perder el criterio humano, la voz de marca ni la intención estratégica.</span></li>
-      </ul>
-    </aside>
-  </header>
-
-  <section id="guiones" aria-labelledby="h-guiones">
-    <div class="sh">
-      <div><div class="label">01 · Guiones</div><h2 id="h-guiones">Guiones para video corto</h2></div>
-      <p class="kicker">Cada segundo cuenta. Cada palabra también.</p>
-    </div>
-    <div class="reels">
-      <div class="reel-note">
-        <p>Desarrollo guiones para reels que captan la atención desde el inicio, transmiten una idea central y conducen a una acción concreta.</p>
-        <p>Trabajo la estructura narrativa, el gancho, la voz en off, los textos en pantalla y el llamado a la acción para que cada pieza comunique con claridad y mantenga el interés de la audiencia.</p>
-        <h3>Mi aporte</h3>
+      <aside class="skills" aria-labelledby="h-skills">
+        <h2 id="h-skills">Especialidades</h2>
         <ul>
-          <li>Conceptualización y estructura del guion.</li>
-          <li>Redacción de ganchos y mensajes clave.</li>
-          <li>Integración de voz en off y textos en pantalla.</li>
-          <li>Cierre orientado al objetivo de comunicación.</li>
+          <li><b>Estrategia de contenido</b><span>Diseño estrategias editoriales que conectan los objetivos del negocio con las necesidades de las audiencias B2B y B2C.</span></li>
+          <li><b>Liderazgo de equipos creativos</b><span>Coordino redactores y estrategas, alineando procesos, prioridades y narrativas para mantener la calidad y coherencia de los contenidos.</span></li>
+          <li><b>Copywriting y SEO</b><span>Desarrollo artículos, landing pages y mensajes persuasivos que combinan intención de búsqueda, claridad y objetivos de conversión.</span></li>
+          <li><b>Inteligencia artificial aplicada al contenido</b><span>Diseño herramientas y flujos de trabajo que agilizan la producción editorial sin perder el criterio humano, la voz de marca ni la intención estratégica.</span></li>
         </ul>
-      </div>
-      <div class="reel-row">
-        <a class="reel" href="https://www.instagram.com/reel/DdKT60VJizr/" target="_blank" rel="noopener">
-          <span class="n">Reel 01</span>
-          <span class="q">Guion para reel de Instagram</span>
-          <span class="go"><span class="play" aria-hidden="true"></span>Ver reel</span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/Dc_2U4Yj0H8/" target="_blank" rel="noopener">
-          <span class="n">Reel 02</span>
-          <span class="q">Guion para reel de Instagram</span>
-          <span class="go"><span class="play" aria-hidden="true"></span>Ver reel</span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DZ8MzQvSvAl/" target="_blank" rel="noopener">
-          <span class="n">Reel 03</span>
-          <span class="q">Guion para reel de Instagram</span>
-          <span class="go"><span class="play" aria-hidden="true"></span>Ver reel</span>
-        </a>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <section id="landing" aria-labelledby="h-landing">
-    <div class="sh">
-      <div><div class="label">02 · Landing</div><h2 id="h-landing">Landing page</h2></div>
-      <p class="kicker">Convertir una propuesta de valor en una invitación a participar.</p>
+  <section class="results" id="resultados" aria-labelledby="h-res">
+    <div class="in">
+      <h2 id="h-res">Resultados destacados*</h2>
+      <div class="stats">
+        <div class="stat"><b>+65%</b><span>Crecimiento del tráfico orgánico a través de la creación y optimización de artículos SEO y landing pages.</span><small>LinkTIC</small></div>
+        <div class="stat"><b>+40%</b><span>Incremento del engagement mediante planificación editorial basada en datos y rendimiento.</span><small>LinkTIC</small></div>
+        <div class="stat"><b>−35%</b><span>Reducción de las consultas a soporte mediante manuales UX y contenido centrado en la experiencia del usuario.</span><small>LinkTIC</small></div>
+        <div class="stat"><b>+20%</b><span>Incremento de leads calificados mediante contenidos orientados al funnel de conversión.</span><small>Seguralia</small></div>
+      </div>
+      <p class="foot">* En las diferentes empresas en las que he trabajado.</p>
     </div>
-    <article class="landing">
-      <div class="l-main">
-        <div class="label">LinkTIC Future Forum 2026</div>
-        <p>Desarrollé el copy integral de la landing de inscripción del LinkTIC Future Forum 2026, el evento de aniversario de la compañía. El reto consistía en comunicar una agenda de contenidos sobre tecnología, innovación y transformación empresarial de manera clara y atractiva, motivando a los visitantes a registrarse.</p>
-        <p>Trabajé la narrativa de la página desde el mensaje principal hasta el formulario, conectando la propuesta del evento con los temas de interés de su audiencia.</p>
-        <div class="result">
-          <span class="label">Resultado destacado</span>
-          <span class="big">+1.000</span>
-          <span>registros orgánicos asociados al evento.</span>
-        </div>
-      </div>
-      <div class="did">
-        <div class="label">Mi aporte</div>
-        <ul>
-          <li>Definición del mensaje central y los titulares.</li>
-          <li>Redacción de los nombres y descripciones de los paneles.</li>
-          <li>Presentación de la agenda y los ponentes.</li>
-          <li>Desarrollo de los llamados a la acción y textos del formulario.</li>
-        </ul>
-        <div class="explore">
-          <span>Explora el proyecto</span>
-          <a class="cta" href="https://linktic.com/linktic-future-forum-2026/" target="_blank" rel="noopener">Ver landing page ↗</a>
-        </div>
-      </div>
-    </article>
   </section>
 
-  <section id="articulos" aria-labelledby="h-articulos">
-    <div class="sh">
-      <div><div class="label">03 · Artículos</div><h2 id="h-articulos">Artículos SEO</h2></div>
-      <p class="kicker">Contenido útil para las personas. Contenido relevante para los buscadores.</p>
-    </div>
-    <div class="seo">
-      <div class="seo-text">
-        <p>Redacto y optimizo contenidos sobre marketing, tecnología y transformación digital, combinando investigación, intención de búsqueda y estructura editorial.</p>
-        <p>Mi enfoque va más allá de incorporar palabras clave: busco responder preguntas reales, organizar la información para facilitar su lectura y convertir cada artículo en una oportunidad para atraer audiencias relevantes y fortalecer la presencia orgánica de la marca.</p>
+  <div id="casos">
+    <section class="sec" id="landing" aria-labelledby="h-landing">
+      <div class="in">
+        <div class="sec-h">
+          <div><span class="tag">Landing page · LinkTIC Future Forum 2026</span><h2 id="h-landing">Landing page</h2></div>
+          <p class="kicker">Convertir una propuesta de valor en una invitación a participar.</p>
+        </div>
+        <div class="grid2">
+          <div class="text">
+            <p>Desarrollé el copy integral de la landing de inscripción del LinkTIC Future Forum 2026, el evento de aniversario de la compañía. El reto consistía en comunicar una agenda de contenidos sobre tecnología, innovación y transformación empresarial de manera clara y atractiva, motivando a los visitantes a registrarse.</p>
+            <p>Trabajé la narrativa de la página desde el mensaje principal hasta el formulario, conectando la propuesta del evento con los temas de interés de su audiencia.</p>
+            <h3>Mi gestión</h3>
+            <ul>
+              <li>Definición del mensaje central y los titulares.</li>
+              <li>Redacción de los nombres y descripciones de los paneles.</li>
+              <li>Presentación de la agenda y los ponentes.</li>
+              <li>Desarrollo de los llamados a la acción y textos del formulario.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="metric"><span class="tag">Resultado destacado</span><b>+1.000</b><span>registros orgánicos asociados al evento.</span></div>
+            <div class="actions"><a class="btn solid" href="https://linktic.com/linktic-future-forum-2026/" target="_blank" rel="noopener">Ver landing page ↗</a></div>
+          </div>
+        </div>
       </div>
-      <div class="seo-list">
-        <div class="label">Proyectos destacados</div>
-        <ul>
-          <li><b>Estrategia de contenidos para redes sociales</b><span>Planificación, producción, distribución y medición.</span></li>
-          <li><b>Ciberseguridad en Colombia</b><span>Datos, contexto y recomendaciones para una navegación segura.</span></li>
-          <li><b>Marketing de influencers</b><span>Conceptos, tipos de creadores y aplicaciones en campañas de marca.</span></li>
-        </ul>
-        <div class="explore">
-          <span>Explora los artículos</span>
-          <div class="links">
-            <a class="cta" href="https://linktic.com/blog/aprende-en-20-minutos-como-crear-una-estrategia-de-contenidos-para-redes-sociales/" target="_blank" rel="noopener">Estrategia de contenidos ↗</a>
-            <a class="cta" href="https://linktic.com/blog/panorama-completo-de-la-ciberseguridad-en-colombia/" target="_blank" rel="noopener">Ciberseguridad ↗</a>
-            <a class="cta" href="https://linktic.com/blog/marketing-de-influencers-que-es-como-funciona-y-ejemplos-de-este-tipo-de-estrategia/" target="_blank" rel="noopener">Marketing de influencers ↗</a>
+    </section>
+
+    <section class="sec" id="articulos" aria-labelledby="h-art">
+      <div class="in">
+        <div class="sec-h">
+          <div><span class="tag">SEO · Blog de LinkTIC</span><h2 id="h-art">Artículos SEO</h2></div>
+          <p class="kicker">Contenido útil para las personas. Contenido relevante para los buscadores.</p>
+        </div>
+        <div class="grid2">
+          <div class="text">
+            <p>Redacto y optimizo contenidos sobre marketing, tecnología y transformación digital, combinando investigación, intención de búsqueda y estructura editorial.</p>
+            <p>Mi enfoque va más allá de incorporar palabras clave: busco responder preguntas reales, organizar la información para facilitar su lectura y convertir cada artículo en una oportunidad para atraer audiencias relevantes y fortalecer la presencia orgánica de la marca.</p>
+            <div class="metric" style="border-top:1px solid var(--line);padding-top:18px"><span class="tag">Resultado como Copywriter y Redactor SEO</span><b>+65%</b><span>de tráfico orgánico con artículos y landing pages creados y optimizados.</span></div>
+          </div>
+          <div class="panel">
+            <h3>Proyectos destacados</h3>
+            <ul class="list">
+              <li><b>Estrategia de contenidos para redes sociales</b><span>Planificación, producción, distribución y medición.</span></li>
+              <li><b>Ciberseguridad en Colombia</b><span>Datos, contexto y recomendaciones para una navegación segura.</span></li>
+              <li><b>Marketing de influencers</b><span>Conceptos, tipos de creadores y aplicaciones en campañas de marca.</span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn sm" href="https://linktic.com/blog/aprende-en-20-minutos-como-crear-una-estrategia-de-contenidos-para-redes-sociales/" target="_blank" rel="noopener">Estrategia de contenidos ↗</a>
+              <a class="btn sm" href="https://linktic.com/blog/panorama-completo-de-la-ciberseguridad-en-colombia/" target="_blank" rel="noopener">Ciberseguridad ↗</a>
+              <a class="btn sm" href="https://linktic.com/blog/marketing-de-influencers-que-es-como-funciona-y-ejemplos-de-este-tipo-de-estrategia/" target="_blank" rel="noopener">Marketing de influencers ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="comunicaciones" aria-labelledby="h-com">
+      <div class="in">
+        <div class="sec-h">
+          <div><span class="tag">UX writing e IA</span><h2 id="h-com">Comunicaciones internas con una misma voz</h2></div>
+          <p class="kicker">Cómo el contenido guía una herramienta con IA.</p>
+        </div>
+        <div class="grid2">
+          <div class="text">
+            <p>Desde el equipo de Contenido participé en el desarrollo de una herramienta web que crea correos y carteleras internas con ayuda de la IA. Antes de escribir una sola línea, analizamos piezas reales y definimos cómo debía escribir la herramienta: con qué voz, en qué orden y con qué reglas de estilo.</p>
+            <p>El resultado es un flujo en el que cualquier área escribe una nota rápida con los datos clave y recibe un mensaje claro, ordenado y cálido, listo para revisar, diseñar y compartir como correo o como cartelera.</p>
+            <h3>Mi gestión</h3>
+            <ul>
+              <li>Definición de la voz y el tono: cercana, cálida y clara. Invita, no ordena.</li>
+              <li>Reglas de estructura y estilo para la IA, basadas en un manual de redacción.</li>
+              <li>Textos de interfaz y un formulario que pide solo lo necesario: tema, trato, datos clave y botón de acción.</li>
+              <li>Adaptación del mismo mensaje a cartelera: más breve y de lectura rápida.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <a class="video" href="https://drive.google.com/file/d/1zUMROuEaLBokdAgLVOvmwlO3pskxvNdz/view" target="_blank" rel="noopener">
+              <img src="data:image/jpeg;base64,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" alt="Portada del video: Comunicaciones internas con una misma voz" width="800" height="450">
+              <span class="vplay"><span class="play" aria-hidden="true"></span>Ver video del caso (1:19) ↗</span>
+            </a>
+            <h3>Un resultado de tres equipos</h3>
+            <div class="teams">
+              <div class="team me"><b>Contenido</b><span>Define la voz, la estructura, las reglas para la IA y los textos.</span></div>
+              <div class="team"><b>Diseño</b><span>Da forma visual a la interfaz y a cada pieza.</span></div>
+              <div class="team"><b>Automatización</b><span>Conecta la IA y hace que el proceso funcione.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="automatizacion" aria-labelledby="h-auto">
+      <div class="in">
+        <div class="sec-h">
+          <div><span class="tag">IA aplicada · Email marketing</span><h2 id="h-auto">Automatización de contenidos</h2></div>
+          <p class="kicker">Menos tareas repetitivas. Más tiempo para la estrategia.</p>
+        </div>
+        <div class="grid2">
+          <div class="text">
+            <p>Diseño herramientas con inteligencia artificial para transformar briefs en entregables de marketing estructurados, reducir tareas manuales y agilizar los procesos de producción de contenido.</p>
+            <p>Un ejemplo es <strong>Copy Webinars</strong>, una herramienta que convierte la información de un webinar en una secuencia de 10 correos, desde el registro hasta la comunicación posterior al evento, con criterios editoriales y objetivos definidos para cada etapa.</p>
+            <h3>¿Cómo funciona?</h3>
+            <ul>
+              <li>Analiza y compara posibles nombres para el webinar.</li>
+              <li>Propone una secuencia de 10 correos organizada en cinco etapas.</li>
+              <li>Genera asuntos, preencabezados y llamados a la acción.</li>
+              <li>Facilita la revisión de la extensión y la coherencia de los mensajes.</li>
+            </ul>
+            <p class="note">La automatización acelera la ejecución; el criterio editorial sigue siendo esencial para validar los mensajes, la precisión y la voz de marca.</p>
+          </div>
+          <div class="panel">
+            <div class="metric"><span class="tag">Resultado destacado</span><b>1 día → 2 horas</b><span>El tiempo de preparación del flujo pasó de un día a dos horas, según la medición reportada del proceso.</span></div>
+            <h3>El flujo que genera</h3>
+            <div class="steps" aria-label="10 correos en 5 etapas">
+              <span class="s0">1</span><span class="s1">2</span><span class="s1">3</span><span class="s1">4</span><span class="s1">5</span><span class="s1">6</span><span class="s2">7</span><span class="s3">8</span><span class="s3">9</span><span class="s0">10</span>
+            </div>
+            <div class="stages" aria-hidden="true"><span>Registro</span><span>Valor</span><span>Urgencia</span><span>Asistencia</span><span>Post</span></div>
+            <div class="actions"><a class="btn solid" href="https://claude.ai/artifact/GPmKzHn1K153qy8imLcKyN" target="_blank" rel="noopener">Probar Copy Webinars ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="guiones" aria-labelledby="h-guiones">
+      <div class="in">
+        <div class="sec-h">
+          <div><span class="tag">Video corto · Instagram</span><h2 id="h-guiones">Guiones para video corto</h2></div>
+          <p class="kicker">Cada segundo cuenta. Cada palabra también.</p>
+        </div>
+        <div class="grid2">
+          <div class="text">
+            <p>Desarrollo guiones para reels que captan la atención desde el inicio, transmiten una idea central y conducen a una acción concreta.</p>
+            <p>Trabajo la estructura narrativa, el gancho, la voz en off, los textos en pantalla y el llamado a la acción para que cada pieza comunique con claridad y mantenga el interés de la audiencia.</p>
+            <h3>Mi gestión</h3>
+            <ul>
+              <li>Conceptualización y estructura del guion.</li>
+              <li>Redacción de ganchos y mensajes clave.</li>
+              <li>Integración de voz en off y textos en pantalla.</li>
+              <li>Cierre orientado al objetivo de comunicación.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Reels</h3>
+            <div class="reels">
+              <a class="reel" href="https://www.instagram.com/reel/DdKT60VJizr/" target="_blank" rel="noopener"><span class="n">Reel 01</span><span class="q">Guion para reel de Instagram</span><span class="go"><span class="play" aria-hidden="true"></span>Ver reel</span></a>
+              <a class="reel" href="https://www.instagram.com/reel/Dc_2U4Yj0H8/" target="_blank" rel="noopener"><span class="n">Reel 02</span><span class="q">Guion para reel de Instagram</span><span class="go"><span class="play" aria-hidden="true"></span>Ver reel</span></a>
+              <a class="reel" href="https://www.instagram.com/reel/DZ8MzQvSvAl/" target="_blank" rel="noopener"><span class="n">Reel 03</span><span class="q">Guion para reel de Instagram</span><span class="go"><span class="play" aria-hidden="true"></span>Ver reel</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" id="trayectoria" aria-labelledby="h-tray">
+    <div class="in">
+      <div class="sec-h">
+        <div><span class="tag">Experiencia profesional</span><h2 id="h-tray">Trayectoria</h2></div>
+        <p class="kicker">Casi 10 años construyendo contenido que conecta marcas con personas.</p>
+      </div>
+      <ol class="jobs">
+        <li class="job">
+          <time>Abr. 2025 – actualidad</time>
+          <div>
+            <h3>Líder de Content Marketing</h3>
+            <p class="co">LinkTIC</p>
+            <ul>
+              <li>Lidero un equipo de 5 a 9 personas (redactores, diseñadores y estrategas).</li>
+              <li>Diseño y ejecuto estrategias de contenido 360° para audiencias B2B y B2C.</li>
+              <li>Desarrollo guías de estilo, flujos de contenido y procesos de optimización continua.</li>
+            </ul>
+          </div>
+          <div class="win"><b>+40% engagement</b><span>Con un modelo de planificación editorial basado en datos y performance. Consolidé la identidad de marca y la coherencia narrativa en todos los canales.</span></div>
+        </li>
+        <li class="job">
+          <time>Oct. 2020 – mar. 2025</time>
+          <div>
+            <h3>Copywriter y Redactor SEO</h3>
+            <p class="co">LinkTIC</p>
+            <ul>
+              <li>Creé y optimicé artículos y landing pages.</li>
+              <li>Diseñé copies persuasivos y UX-friendly para redes, email y pauta digital.</li>
+              <li>Redacté manuales y textos de producto con enfoque en experiencia de usuario.</li>
+            </ul>
+          </div>
+          <div class="win"><b>+65% tráfico · −35% soporte</b><span>Tráfico orgánico impulsado por artículos y landings. Manuales UX que redujeron las consultas a soporte y mejoraron la percepción de usabilidad.</span></div>
+        </li>
+        <li class="job">
+          <time>Sep. 2019 – jun. 2020</time>
+          <div>
+            <h3>Creador de Contenido</h3>
+            <p class="co">Seguralia</p>
+            <ul>
+              <li>Diseñé y ejecuté la estrategia de contenidos para blog y redes sociales.</li>
+              <li>Redacté copies para landing pages y campañas, optimizados para SEO y conversión.</li>
+            </ul>
+          </div>
+          <div class="win"><b>+20% leads calificados</b><span>Gracias a contenidos orientados al funnel de conversión.</span></div>
+        </li>
+        <li class="job">
+          <time>Ago. 2016 – ago. 2019</time>
+          <div>
+            <h3>Gestor de Contenido</h3>
+            <p class="co">Publicar S.A.</p>
+            <ul>
+              <li>Coordiné contenido digital para blog, email marketing y redes en Colombia, Argentina, Perú y Chile.</li>
+              <li>Lideré el desarrollo editorial de guías impresas y digitales.</li>
+            </ul>
+          </div>
+          <div class="win"><b>4 países</b><span>Apoyé la expansión regional de la estrategia de contenidos y consolidé la presencia de marca.</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="formacion" aria-labelledby="h-form">
+    <div class="in">
+      <div class="sec-h">
+        <div><span class="tag">Educación, certificaciones y herramientas</span><h2 id="h-form">Formación</h2></div>
+      </div>
+      <div class="edu">
+        <div>
+          <h3>Educación y certificaciones</h3>
+          <ul class="list">
+            <li><b>Comunicador Social y Periodista</b><span>Universidad Sergio Arboleda</span></li>
+            <li><b>Inbound Marketing, Email Marketing y Content Marketing</b><span>HubSpot Academy</span></li>
+            <li><b>Ads Display &amp; Search, Creatividades Digitales y Google Analytics</b><span>Google</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Herramientas</h3>
+          <div class="chips">
+            <span>Google Analytics</span><span>Google Search Console</span><span>Ahrefs</span><span>Ubersuggest</span><span>HubSpot</span><span>WordPress</span><span>Claude</span><span>ChatGPT</span>
           </div>
         </div>
       </div>
     </div>
   </section>
+</main>
 
-  <section id="automatizacion" aria-labelledby="h-auto">
-    <div class="sh">
-      <div><div class="label">04 · IA aplicada</div><h2 id="h-auto">Automatización de contenidos</h2></div>
-      <p class="kicker">Menos tareas repetitivas. Más tiempo para la estrategia.</p>
+<section class="contact" id="contacto" aria-labelledby="h-contact">
+  <div class="in grid2">
+    <div>
+      <span class="tag">Contacto</span>
+      <h2 id="h-contact">¿Hablamos?</h2>
+      <p class="group-intro">Escríbeme por el canal que prefieras.</p>
     </div>
-    <article class="auto">
-      <div class="auto-main">
-        <p>Diseño herramientas con inteligencia artificial para transformar briefs en entregables de marketing estructurados, reducir tareas manuales y agilizar los procesos de producción de contenido.</p>
-        <p>Un ejemplo es <strong>Copy Webinars</strong>, una herramienta que convierte la información de un webinar en una secuencia de 10 correos, desde el registro hasta la comunicación posterior al evento, con criterios editoriales y objetivos definidos para cada etapa.</p>
-        <div class="result">
-          <span class="label">Resultado destacado</span>
-          <span class="big">1 día → 2 horas</span>
-          <span>El tiempo de preparación del flujo pasó de un día a dos horas, según la medición reportada del proceso.</span>
-        </div>
-        <p class="aside">La automatización acelera la ejecución; el criterio editorial sigue siendo esencial para validar los mensajes, la precisión y la voz de marca.</p>
-      </div>
-      <div class="flow">
-        <div class="label">¿Cómo funciona?</div>
-        <ul class="how">
-          <li>Analiza y compara posibles nombres para el webinar.</li>
-          <li>Propone una secuencia de 10 correos organizada en cinco etapas.</li>
-          <li>Genera asuntos, preencabezados y llamados a la acción.</li>
-          <li>Facilita la revisión de la extensión y la coherencia de los mensajes.</li>
-        </ul>
-        <div class="steps" aria-label="10 correos en 5 etapas">
-          <span class="s0">1</span><span class="s1">2</span><span class="s1">3</span><span class="s1">4</span><span class="s1">5</span><span class="s1">6</span><span class="s2">7</span><span class="s3">8</span><span class="s3">9</span><span class="s4">10</span>
-        </div>
-        <div class="stages" aria-hidden="true"><span>Registro</span><span>Valor</span><span>Urgencia</span><span>Asistencia</span><span>Post</span></div>
-        <div class="explore">
-          <span>Prueba la herramienta</span>
-          <a class="cta" href="https://claude.ai/artifact/GPmKzHn1K153qy8imLcKyN" target="_blank" rel="noopener">Copy Webinars ↗</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <footer>
-    <div class="label">Contacto</div>
-    <ul class="contact">
-      <li><span class="k">Correo</span><span class="mail"><code id="email">obandojairo0427@gmail.com</code><button type="button" id="copy">Copiar correo</button></span></li>
-      <li><span class="k">WhatsApp</span><a href="https://wa.me/573138307363" target="_blank" rel="noopener">+57 313 830 7363 ↗</a></li>
-      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/obandojairo" target="_blank" rel="noopener">linkedin.com/in/obandojairo ↗</a></li>
-    </ul>
-  </footer>
-</div>
+    <div class="cards">
+      <div class="card"><div><div class="k">Correo</div><div class="v" id="email">obandojairo0427@gmail.com</div></div><button class="btn sm" type="button" id="copy">Copiar correo</button></div>
+      <div class="card"><div><div class="k">WhatsApp</div><a class="v" href="https://wa.me/573138307363" target="_blank" rel="noopener">+57 313 830 7363 ↗</a></div></div>
+      <div class="card"><div><div class="k">LinkedIn</div><a class="v" href="https://www.linkedin.com/in/obandojairo" target="_blank" rel="noopener">linkedin.com/in/obandojairo ↗</a></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="in">Jairo Obando · Content Marketing, copywriting y SEO</div></footer>
 
 <script>
-document.getElementById("copy").addEventListener("click", async e => {
-  const b = e.currentTarget, t = document.getElementById("email").textContent;
-  try { await navigator.clipboard.writeText(t); b.textContent = "Copiado"; }
-  catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecciónalo y cópialo"; }
-  setTimeout(() => b.textContent = "Copiar correo", 1800);
-});
+{
+  const b = document.getElementById("copy"), e = document.getElementById("email");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(e.textContent); b.textContent = "Copiado"; }
+    catch (err) { const r = document.createRange(); r.selectNodeContents(e); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecciónalo y cópialo"; }
+    setTimeout(() => b.textContent = "Copiar correo", 1800);
+  });
+}
 </script>
 </body>
 </html>

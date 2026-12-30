@@ -121,8 +121,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .steps span{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1px solid var(--ink)}
 .s0{background:#FFFFFF}.s1{background:#E6E6E6}.s2{background:#C8C8C8}.s3{background:#A8A8A8}
-.stages{display:grid;grid-template-columns:1fr 5fr 1fr 2fr 1fr;gap:4px;font-size:12px;font-weight:600}
-@media (max-width:520px){.stages{display:none}}
+.legend,.panel .legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.legend b{font-weight:700}
+.video.cover{aspect-ratio:auto;min-height:240px;background:#E6E6E6;display:flex;flex-direction:column;justify-content:flex-start}
+.cv-in{display:flex;flex-direction:column;gap:6px;padding:22px 22px 16px}
+.video.cover .vplay{position:static;align-self:flex-start;margin:auto 22px 22px}
+.cv-t{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.cv-s{font-size:14px}
 
 /* reels */
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:440px}
@@ -329,8 +334,14 @@ footer{padding-block:24px;font-size:13px}
             <div class="steps" aria-label="10 correos en 5 etapas">
               <span class="s0">1</span><span class="s1">2</span><span class="s1">3</span><span class="s1">4</span><span class="s1">5</span><span class="s1">6</span><span class="s2">7</span><span class="s3">8</span><span class="s3">9</span><span class="s0">10</span>
             </div>
-            <div class="stages" aria-hidden="true"><span>Registro</span><span>Valor</span><span>Urgencia</span><span>Asistencia</span><span>Post</span></div>
-            <div class="actions"><a class="btn solid" href="https://claude.ai/artifact/GPmKzHn1K153qy8imLcKyN" target="_blank" rel="noopener">Probar Copy Webinars ↗</a></div>
+            <ul class="legend">
+              <li><b>1</b> Registro</li><li><b>2–6</b> Valor</li><li><b>7</b> Urgencia</li><li><b>8–9</b> Asistencia</li><li><b>10</b> Post-evento</li>
+            </ul>
+            <h3>Mira cómo funciona</h3>
+            <a class="video cover" href="https://drive.google.com/file/d/1tOqiKJLfgMQ5gDZL_MoetJS64fTZGPJL/view" target="_blank" rel="noopener">
+              <span class="cv-in"><span class="tag">Videotutorial</span><span class="cv-t">Flujo de correos para webinars</span><span class="cv-s">Del brief a 10 correos listos para enviar</span></span>
+              <span class="vplay"><span class="play" aria-hidden="true"></span>Ver videotutorial ↗</span>
+            </a>
           </div>
         </div>
       </div>
